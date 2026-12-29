@@ -18,7 +18,7 @@ export default function Page() {
         offer Invisalign.
       </p>
 
-      <h2>Carson</h2>
+      <h2>Carson Dilks</h2>
       <p>Founder</p>
       <p>I run it myself.</p>
 

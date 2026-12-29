@@ -6,11 +6,15 @@ export default function Page() {
   return <section className="revival-section legacy-editorial">
     <div className="eyebrow">YOUR INFORMATION</div>
     <h1>Privacy, in plain words.</h1>
-    <p>How this website handles your information. Updated December 28, 2026.</p>
+    <p>How this website handles your information. Updated December 29, 2026.</p>
     <h2>Your free audit request</h2>
-    <p>The form asks for your name, practice name, email, phone number, and roughly how many Invisalign inquiries you get a month. It puts your answers into an email in your own email app, and you decide whether to send it. The website does not save your answers or send them anywhere itself.</p>
+    <p>The form asks for your name, practice name, email, phone number, and roughly how many Invisalign inquiries you get a month. When you press the last button, your answers go to Formspree, the company that runs our form. Formspree saves them and emails them to us. Nothing is sent before that.</p>
+    <h2>What Formspree collects</h2>
+    <p>Formspree may also collect technical details, such as your IP address, browser type, and the page you came from, and it handles information in the United States. You can read <a className="text-underline" href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Formspree’s privacy policy</a>.</p>
+    <h2>How we use your answers</h2>
+    <p>We use your answers to do your audit and reply to you. They stay in our Formspree account and our email until we delete them. Please do not include patient records or medical information.</p>
     <h2>When you email us</h2>
-    <p>If you send the email, your email provider handles it under its own terms. We use the details to reply to you and do your audit. Please do not include patient records or medical information.</p>
+    <p>If you email us directly, your email provider handles the message under its own terms. We use what you send to reply to you. Please do not include patient records or medical information.</p>
     <h2>Cookies and technical requests</h2>
     <p>This website does not add analytics or advertising cookies. The company that hosts the website may handle technical information needed to show it to you. The fonts come from Google Fonts, which may receive your IP address and browser information.</p>
     <h2>Contact</h2>

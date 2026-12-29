@@ -6,6 +6,7 @@ import HeroAtmosphere from "@/components/sections/HeroAtmosphere";
 import LeadConsole from "@/components/sections/LeadConsole";
 import LaunchRoadmap from "@/components/sections/LaunchRoadmap";
 import BookingLink from "@/components/ui/BookingLink";
+import PromiseNote from "@/components/ui/PromiseNote";
 import { content } from "./content";
 
 const icons = [Megaphone, Timer, PhoneMissed, RotateCcw, CalendarCheck, Star];
@@ -25,7 +26,7 @@ export default function Home() {
             <p>{content.hero.subheadline}</p>
             <div className="home-promise" id="the-math">
               <p>{content.promise}</p>
-              <small>{content.promiseNote}</small>
+              <small><PromiseNote /></small>
             </div>
             <Link className="button" href="#contact">{content.hero.cta}<ArrowUpRight size={18} /></Link>
           </div>
@@ -80,8 +81,8 @@ export default function Home() {
     <section className="revival-section home-questions" id="questions" aria-labelledby="questions-title">
       <div className="section-kicker"><span>06 / QUESTIONS</span></div>
       <h2 id="questions-title">Questions<span>?</span></h2>
-      <div className="home-faq-list">{content.questions.map(({ question, answer }) => <details key={question}>
-        <summary>{question}<Plus size={20} aria-hidden="true" /></summary><p>{answer}</p>
+      <div className="home-faq-list">{content.questions.map(({ question, answer, showConditions }) => <details key={question}>
+        <summary>{question}<Plus size={20} aria-hidden="true" /></summary><p>{answer}{showConditions && <> <PromiseNote /></>}</p>
       </details>)}</div>
     </section>
 

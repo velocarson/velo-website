@@ -16,6 +16,7 @@
 .home-promise { border-left: 2px solid var(--coral); padding: 0 0 0 18px; margin: 0 0 26px; scroll-margin-top: 100px; }
 .revival-hero.home-hero .home-promise p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: var(--cream); }
 .home-promise small { display: block; color: var(--coral-soft); font-size: 11px; line-height: 1.7; }
+.text-underline { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .home-hero .lead-console { align-self: center; }
 .revival-hero.home-hero .hero-conversion .button { max-width: 100%; text-align: left; white-space: normal; }
 .home-home .section-kicker { margin-bottom: 32px; }

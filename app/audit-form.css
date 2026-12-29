@@ -38,10 +38,12 @@
 .report-form.audit-wizard .audit-question input[aria-invalid="true"] { border-color: var(--audit-error); }
 .audit-error-space { min-height: 38px; padding-top: 9px; }
 .audit-error { color: var(--audit-error); font-size: 12px; line-height: 1.5; }
+.audit-send-error { margin: 18px 0 0; }
+.audit-send-error a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .audit-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .report-form.audit-wizard .audit-actions .button { width: auto; margin: 0 0 0 auto; min-height: 54px; padding: 13px 20px; gap: 22px; font-size: 13px; }
-.audit-back, .audit-text-button { display: inline-flex; gap: 8px; align-items: center; padding: 10px 0; color: inherit; background: transparent; border: 0; font-size: 12px; }
-.audit-back:hover, .audit-text-button:hover { color: var(--audit-icon); }
+.audit-back { display: inline-flex; gap: 8px; align-items: center; padding: 10px 0; color: inherit; background: transparent; border: 0; font-size: 12px; }
+.audit-back:hover { color: var(--audit-icon); }
 .audit-back > svg { transition: transform 180ms ease; }
 .audit-back:hover > svg { transform: translateX(-3px); }
 .audit-enter-hint { text-align: right; color: var(--audit-muted); font-size: 10px; line-height: 1.6; margin-top: 12px; }
@@ -52,10 +54,6 @@
 .audit-success h3 { font-size: 28px; line-height: 1.2; letter-spacing: -.8px; font-weight: 500; margin: 0 0 18px; }
 .audit-success h3:focus { outline: none; }
 .audit-success > p { color: var(--audit-muted); font-size: 14px; line-height: 1.8; }
-.report-form.audit-wizard .audit-success > .button { margin: 24px 0 20px; font-size: 13px; }
-.audit-review { border-top: 1px solid var(--audit-border); border-bottom: 1px solid var(--audit-border); padding: 16px 0; margin: 0 0 12px; }
-.audit-review summary { cursor: pointer; font-size: 12px; color: var(--audit-muted); }
-.report-form.audit-wizard .audit-review textarea { margin-top: 16px; font-size: 12px; }
 @keyframes audit-question-in { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 540px) {
   .report-form.audit-wizard { padding: 24px 20px; border-radius: 18px; }

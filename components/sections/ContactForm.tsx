@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { site } from "@/app/site";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Check, Download, Mail, Phone, TrendingUp, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Check, Mail, Phone, TrendingUp, UserRound } from "lucide-react";
 
 const questions = [
   { name: "name", label: "What’s your name?", helper: "Let’s start with you.", placeholder: "Your full name", type: "text", autoComplete: "name", maxLength: 100, icon: UserRound },
@@ -15,36 +15,60 @@ const questions = [
 
 type Answers = Record<(typeof questions)[number]["name"], string>;
 
+/** True only when Formspree confirms that it accepted the request. */
+async function send(answers: Answers) {
+  const data = new FormData();
+  data.set("subject", "Free Invisalign audit request");
+  for (const { name } of questions) data.set(name, answers[name].trim());
+  data.set("_gotcha", "");
+  try {
+    const response = await fetch(site.formEndpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+      signal: AbortSignal.timeout(20000),
+    });
+    const result = await response.json();
+    return response.ok && !result.error && !result.errors;
+  } catch {
+    return false;
+  }
+}
+
 export default function ContactForm() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({ name: "", practice: "", email: "", phone: "", inquiries: "" });
   const [error, setError] = useState("");
-  const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState<"editing" | "sending" | "failed" | "sent">("editing");
   const fieldRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
+  const trapRef = useRef<HTMLInputElement>(null);
   const focusRequested = useRef(false);
   const id = useId();
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || site.email;
   const question = questions[step];
   const Icon = question.icon;
   const isLast = step === questions.length - 1;
+  const sent = status === "sent";
+  const sending = status === "sending";
 
   useEffect(() => {
     if (focusRequested.current) {
-      if (draft) resultRef.current?.focus({ preventScroll: true });
+      if (sent) resultRef.current?.focus({ preventScroll: true });
       else fieldRef.current?.focus({ preventScroll: true });
       focusRequested.current = false;
     }
-  }, [step, draft]);
+  }, [step, sent]);
 
   function moveTo(next: number) {
     setError("");
+    setStatus("editing");
     focusRequested.current = true;
     setStep(next);
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
     const input = fieldRef.current;
     if (!input) return;
     if (!input.checkValidity() || !answers[question.name].trim()) {
@@ -54,41 +78,26 @@ export default function ContactForm() {
     }
     if (!isLast) { moveTo(step + 1); return; }
 
-    const body = `Invisalign audit request\n\nName: ${answers.name.trim()}\nPractice: ${answers.practice.trim()}\nEmail: ${answers.email.trim()}\nPhone: ${answers.phone.trim()}\nMonthly Invisalign inquiries: ${answers.inquiries}`;
-    focusRequested.current = true;
-    setDraft(body);
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent("Free Invisalign audit request")}&body=${encodeURIComponent(body)}`;
-  }
-
-  function downloadDraft() {
-    const url = URL.createObjectURL(new Blob([draft], { type: "text/plain" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "velo-acquisition-invisalign-audit-request.txt";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    // A person never sees the trap field, so an answer in it means a spam bot.
+    if (trapRef.current?.value) { setStatus("failed"); return; }
+    setStatus("sending");
+    const accepted = await send(answers);
+    focusRequested.current = accepted;
+    setStatus(accepted ? "sent" : "failed");
   }
 
   return <form className="form-panel report-form audit-wizard" onSubmit={submit} noValidate>
+    <input ref={trapRef} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
     <div className="audit-wizard-header">
       <span className="audit-eyebrow">YOUR FREE AUDIT</span>
-      <span className="audit-step-count" aria-live="polite">{draft ? "Details complete" : `Question ${step + 1} of ${questions.length}`}</span>
+      <span className="audit-step-count" aria-live="polite">{sent ? "Request sent" : `Question ${step + 1} of ${questions.length}`}</span>
     </div>
-    <progress className="audit-progress" aria-label="Audit request progress" max={questions.length} value={draft ? questions.length : step + 1} />
+    <progress className="audit-progress" aria-label="Audit request progress" max={questions.length} value={sent ? questions.length : step + 1} />
 
-    {draft ? <div className="audit-success">
+    {sent ? <div className="audit-success">
       <span className="audit-question-icon" aria-hidden="true"><Check size={28} /></span>
-      <h3 ref={resultRef} tabIndex={-1}>Your request is ready to email.</h3>
-      <p>Review and send it from your email app to complete your request.</p>
-      <button type="button" className="button" onClick={downloadDraft}>Download my request <Download size={18} aria-hidden="true" /></button>
-      <details className="audit-review"><summary>Review your request</summary><textarea aria-label="Your Invisalign audit request draft" readOnly rows={8} value={draft} /></details>
-      <button type="button" className="audit-text-button" onClick={() => {
-        focusRequested.current = true;
-        setDraft("");
-        setStep(0);
-      }}><ArrowLeft size={15} aria-hidden="true" /> Edit my answers</button>
+      <h3 ref={resultRef} tabIndex={-1}>Thank you. Your request was sent.</h3>
+      <p>I’ll take a look and send you a short video of what I found.</p>
     </div> : <>
       <div className="audit-question" key={question.name}>
         <span className="audit-question-icon" aria-hidden="true"><Icon size={26} strokeWidth={1.5} /></span>
@@ -107,6 +116,7 @@ export default function ContactForm() {
           enterKeyHint={isLast ? "done" : "next"}
           placeholder={question.placeholder}
           required
+          readOnly={sending}
           value={answers[question.name]}
           aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
           aria-invalid={!!error}
@@ -118,12 +128,13 @@ export default function ContactForm() {
         <div className="audit-error-space">{error && <p id={`${id}-error`} role="alert" className="audit-error">{error}</p>}</div>
       </div>
       <div className="audit-actions">
-        {step > 0 && <button type="button" className="audit-back" onClick={() => moveTo(step - 1)}><ArrowLeft size={17} aria-hidden="true" /> Back</button>}
-        <button className="button audit-next" type="submit">{isLast ? "Get your free audit" : "Continue"}{isLast ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}</button>
+        {step > 0 && <button type="button" className="audit-back" disabled={sending} onClick={() => moveTo(step - 1)}><ArrowLeft size={17} aria-hidden="true" /> Back</button>}
+        <button className="button audit-next" type="submit" aria-disabled={sending}>{!isLast ? "Continue" : sending ? "Sending…" : status === "failed" ? "Try again" : "Get your free audit"}{isLast ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}</button>
       </div>
-      <p className="audit-enter-hint">{isLast ? "Your details are ready to prepare." : "You can also press Enter to continue."}</p>
+      {status === "failed" && <p role="alert" className="audit-error audit-send-error">Sorry, your request didn’t send. Your answers are still here. Try again, or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+      <p className="audit-enter-hint">{isLast ? "This sends your request." : "You can also press Enter to continue."}</p>
       <p className="report-reassurance">You’ll get a short video of what I found.</p>
-      <p className="form-note audit-delivery-note">The final step opens your email app. Review and send your request there.</p>
+      <p className="form-note audit-delivery-note">Your answers are sent to us through Formspree.</p>
     </>}
     <p className="form-note audit-privacy">Please don’t include patient or medical information. <Link href="/privacy">Privacy policy ↗</Link></p>
   </form>;

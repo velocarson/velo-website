@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ClipboardCheck, Megaphone, MessageCircle, CalendarCheck, Target, ArrowUpRight } from "lucide-react";
 import { content } from "@/app/content";
+import PromiseNote from "@/components/ui/PromiseNote";
 
 const phases = [
   { icon: ClipboardCheck, label: "SETUP", title: "We get it ready" },
@@ -70,7 +71,7 @@ export default function LaunchRoadmap() {
       <div className="roadmap-goal">
         <span className="roadmap-goal-eyebrow"><Target size={15} aria-hidden="true" /> THE 90-DAY PROMISE</span>
         <div className="roadmap-goal-number">10<span>more people<br />showing up</span></div>
-        <p>For Invisalign consults, within 90 days of your ads going live. For each one we’re short, you get a tenth of our fee back. {content.promiseNote}</p>
+        <p>For Invisalign consults, within 90 days of your ads going live. If we don’t hit 10, we pay you back 10% of our fee for each one we miss. <PromiseNote /></p>
         <a href="#the-math">Read the full promise <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </div>

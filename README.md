@@ -33,7 +33,14 @@ Most of the words are in `app/content.ts`. The business name and email are in `a
 
 ## Contact form
 
-The form opens the visitor's email app with a message to carson@veloacquisition.com. The visitor has to send it. The site does not save or send anything itself. The optional GitHub Actions variable `NEXT_PUBLIC_CONTACT_EMAIL` overrides the address.
+The audit form sends the answers to Formspree, which saves them and emails them to the address set in the Formspree account. The form address is `formEndpoint` in `app/site.ts`. If you change form companies, update `app/privacy/page.tsx` too.
+
+- The visitor sees the thank-you only after Formspree says it accepted the request.
+- If sending fails, the form says so, keeps the answers, and shows carson@veloacquisition.com.
+- A hidden field called `_gotcha` catches spam bots. Nothing is sent if it is filled in.
+- In the Formspree form's settings, reCAPTCHA has to be off, because the form sends without leaving the page. "Restrict to Domain" can be set to the website's domain once the site is live.
+
+Pressing the last button sends a real request, also from the preview on your computer.
 
 ## Build and publish
 

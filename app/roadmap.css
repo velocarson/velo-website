@@ -46,8 +46,8 @@
 .roadmap-goal-number { display: flex; align-items: center; gap: 18px; font-family: "Manrope", Arial, sans-serif; font-size: 70px; font-weight: 500; line-height: 1; letter-spacing: -5px; margin: 18px 0 16px; color: var(--coral); }
 .roadmap-goal-number > span { font-size: 14px; line-height: 1.6; letter-spacing: -.1px; color: var(--cream); }
 .roadmap-goal p { color: #F4EDE0BF; font-size: 12px; line-height: 1.8; max-width: 320px; }
-.roadmap-goal a { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 10px; color: var(--coral-soft); text-underline-offset: 4px; }
-.roadmap-goal a:hover { text-decoration: underline; }
+.roadmap-goal > a { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 10px; color: var(--coral-soft); text-underline-offset: 4px; }
+.roadmap-goal > a:hover { text-decoration: underline; }
 .launch-roadmap .roadmap-trace, .launch-roadmap .roadmap-signal,
 .launch-roadmap .roadmap-node, .launch-roadmap .roadmap-curve { animation-play-state: paused; }
 .launch-roadmap.is-active .roadmap-trace, .launch-roadmap.is-active .roadmap-signal,
