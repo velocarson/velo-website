@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import BrandLogo from "./BrandLogo";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { site } from "@/app/site";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 const links = [["Your first 90 days", "how-it-works"], ["What we do", "what-we-do"], ["Your team", "the-program"], ["Who it’s for", "who-this-is-for"], ["Questions", "questions"]];
 
-export default function Navbar() {
+export default function Navbar({ logo }: { logo: ReactNode }) {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -29,7 +29,7 @@ export default function Navbar() {
   }, [open]);
 
   return <header ref={headerRef} className="revival-header">
-    <Link href="/" className="logo" aria-label="Excelsis Acquisition home"><BrandLogo /></Link>
+    <Link href="/" className="logo" aria-label={`${site.name} home`}>{logo}</Link>
     <nav id="main-navigation" aria-label="Main navigation" className={open ? "open" : ""}>
       {links.map(([label, id], index) => <Link key={id} href={"/#" + id} style={{ "--nav-delay": `${index * 35}ms` } as CSSProperties} onClick={() => setOpen(false)}>{label}</Link>)}
     </nav>

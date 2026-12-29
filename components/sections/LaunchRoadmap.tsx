@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Zap, RefreshCw, CalendarCheck, Megaphone, Target, ArrowUpRight } from "lucide-react";
+import { ClipboardCheck, Megaphone, MessageCircle, CalendarCheck, Target, ArrowUpRight } from "lucide-react";
 import { content } from "@/app/content";
 
 const phases = [
-  { icon: Zap, label: "RESPONSE", title: "Always on" },
-  { icon: RefreshCw, label: "REACTIVATION", title: "Plans revived" },
-  { icon: CalendarCheck, label: "BOOKINGS", title: "Consults confirmed" },
-  { icon: Megaphone, label: "DEMAND", title: "Demand online" },
-  { icon: Target, label: "ATTENDANCE", title: "The show-up goal" },
+  { icon: ClipboardCheck, label: "SETUP", title: "We get it ready" },
+  { icon: Megaphone, label: "LAUNCH", title: "Ads go live" },
+  { icon: MessageCircle, label: "REPLY", title: "Texted back" },
+  { icon: CalendarCheck, label: "REMINDERS", title: "Reminded" },
+  { icon: Target, label: "THE COUNT", title: "We count" },
 ];
 
 export default function LaunchRoadmap() {
@@ -28,8 +28,8 @@ export default function LaunchRoadmap() {
 
   return <div ref={roadmapRef} className={`launch-roadmap${active ? " is-active" : ""}`}>
     <div className="roadmap-toolbar">
-      <span className="roadmap-system"><span aria-hidden="true" /> CASE-START SYSTEM</span>
-      <span className="roadmap-sequence">DAY 001 <span aria-hidden="true">→</span> DAY 090</span>
+      <span className="roadmap-system"><span aria-hidden="true" /> HOW IT WORKS</span>
+      <span className="roadmap-sequence">LAUNCH DAY <span aria-hidden="true">→</span> DAY 90</span>
     </div>
     <div className="roadmap-stages">
       <svg className="roadmap-connector" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
@@ -54,7 +54,7 @@ export default function LaunchRoadmap() {
     </div>
     <div className="roadmap-bottom">
       <figure className="roadmap-chart" aria-labelledby="roadmap-chart-title">
-        <figcaption><span id="roadmap-chart-title">One connected journey.</span><span className="roadmap-chart-legend"><i aria-hidden="true" /> PROCESS ILLUSTRATION</span></figcaption>
+        <figcaption><span id="roadmap-chart-title">From first text to consult.</span><span className="roadmap-chart-legend"><i aria-hidden="true" /> ILLUSTRATION</span></figcaption>
         <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="roadmap-area" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FF6B5B" stopOpacity=".25" /><stop offset="1" stopColor="#FF6B5B" stopOpacity="0" /></linearGradient>
@@ -64,14 +64,14 @@ export default function LaunchRoadmap() {
           <path className="roadmap-curve" pathLength="1" d="M12 126C70 126 75 110 130 110S210 85 268 85S350 64 410 64S510 23 588 19" />
           <circle className="roadmap-chart-end" cx="588" cy="19" r="5" />
         </svg>
-        <div className="roadmap-chart-axis"><span>FIRST RESPONSE</span><span>ATTENDED CONSULT</span></div>
-        <p className="roadmap-chart-note">Illustrative process path, not measured performance.</p>
+        <div className="roadmap-chart-axis"><span>FIRST TEXT</span><span>CONSULT</span></div>
+        <p className="roadmap-chart-note">A picture of the steps, not measured results.</p>
       </figure>
       <div className="roadmap-goal">
-        <span className="roadmap-goal-eyebrow"><Target size={15} aria-hidden="true" /> THE 90-DAY GOAL</span>
-        <div className="roadmap-goal-number">25<span>additional<br />attended consults</span></div>
-        <p>On top of what you already get—or we keep working for free until you do.</p>
-        <a href="#the-math">Read the guarantee & conditions <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <span className="roadmap-goal-eyebrow"><Target size={15} aria-hidden="true" /> THE 90-DAY PROMISE</span>
+        <div className="roadmap-goal-number">10<span>more people<br />showing up</span></div>
+        <p>For Invisalign consults, within 90 days of your ads going live. For each one we’re short, you get a tenth of our fee back. {content.promiseNote}</p>
+        <a href="#the-math">Read the full promise <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </div>
   </div>;

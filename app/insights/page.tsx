@@ -1,11 +1,11 @@
 import Link from "next/link";
-export const metadata = { title: "Insights" };
+export const metadata = { title: "Articles" };
 const posts = [
   [
     "patient-journey",
     "STRATEGY",
-    "Your next growth opportunity may already be in your inbox.",
-    "Why enquiry follow-up deserves as much attention as your ad spend.",
+    "Your next Invisalign patient may already be in your inbox.",
+    "Why following up on inquiries deserves as much attention as your ad spend.",
   ],
   [
     "responsible-ai",
@@ -15,24 +15,24 @@ const posts = [
   ],
   [
     "measure-what-matters",
-    "GROWTH INTELLIGENCE",
+    "MEASURING",
     "Clicks are a signal. Conversations are a starting point.",
-    "How to build a clearer picture of your marketing performance.",
+    "How to tell whether your marketing is working.",
   ],
 ];
 export default function Page() {
   return (
     <>
       <section className="page-intro">
-        <div className="eyebrow muted">THE EXCELSIS JOURNAL</div>
+        <div className="eyebrow muted">VELO ACQUISITION ARTICLES</div>
         <h1>
-          A fresh perspective.
+          Short articles.
           <br />
-          <em>A smarter next move.</em>
+          <em>Plain advice.</em>
         </h1>
         <p>
-          Practical thinking at the intersection of dentistry, marketing, and
-          artificial intelligence.
+          For dentists, about marketing, follow-up, and where automation
+          helps.
         </p>
       </section>
       <section className="section insights-grid">
@@ -40,12 +40,12 @@ export default function Page() {
           <Link className="insight-card" href={"/insights/" + slug} key={slug}>
             <div className={"insight-art art-" + i}>
               <span>{["↗", "✳", "◉"][i]}</span>
-              <small>EXCELSIS / FIELD NOTES 0{i + 1}</small>
+              <small>VELO ACQUISITION / ARTICLE 0{i + 1}</small>
             </div>
-            <div className="eyebrow muted">{tag} · 3 MIN READ</div>
+            <div className="eyebrow muted">{tag} · 1 MIN READ</div>
             <h2>{title}</h2>
             <p>{desc}</p>
-            <span className="text-link dark">Read the insight ↗</span>
+            <span className="text-link dark">Read the article ↗</span>
           </Link>
         ))}
       </section>

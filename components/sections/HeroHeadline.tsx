@@ -2,10 +2,14 @@ import type { CSSProperties } from "react";
 import { content } from "@/app/content";
 
 export default function HeroHeadline() {
-  return <h1 id="hero-title" aria-label={content.hero.headline}>
-    {content.hero.headline.split(" ").map((word, index) => <span
+  const { headline, headlineAccent } = content.hero;
+  const words = headline.split(" ");
+  const accentStart = headline.slice(0, headline.indexOf(headlineAccent)).split(" ").length - 1;
+  const accentEnd = accentStart + headlineAccent.split(" ").length;
+  return <h1 id="hero-title" aria-label={headline}>
+    {words.map((word, index) => <span
       aria-hidden="true"
-      className={`hero-type-word${index === 2 || index === 3 ? " hero-headline-accent" : ""}`}
+      className={`hero-type-word${index >= accentStart && index < accentEnd ? " hero-headline-accent" : ""}`}
       style={{ "--type-delay": `${.15 + index * .045}s` } as CSSProperties}
       key={index}
     >{word}{" "}</span>)}

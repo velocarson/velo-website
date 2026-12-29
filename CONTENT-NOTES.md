@@ -1,35 +1,27 @@
-# Excelsis Acquisition website update
+# Velo Acquisition content notes
 
-The home page uses the supplied Invisalign revival draft, with seven content sections including the hero. The original navy, teal, warm cream, Manrope, and DM Sans branding is retained. The five What We Do cards are intentional.
+## Rules for the words
 
-## Run locally
+- The promise: "10 more people showing up for Invisalign consults within 90 days of your ads going live. For each one we're short, you get a tenth of our fee back." Always put this next to it: "You pay Meta directly for the ads. Conditions apply."
+- No prices.
+- No made-up clients, results, reviews, numbers or bio.
+- The sample text conversation stays labeled as an example.
+- On patient information, say only that we sign a business associate agreement before we handle any.
+- Keep the note that we are not affiliated with Align Technology or Invisalign.
+- Plain American English, like one person talking to a dentist.
 
-```sh
-npm ci
-npm run dev
-```
+## Still to come
 
-Open http://localhost:3000. For the static production export, run `npm run build`; the finished files are in `out/`. The existing GitHub Pages workflow is retained.
-
-## Content still needed
-
-- Josh and Carson headshots.
-- Carson's role and bio.
-- Business email, LinkedIn URL, and legal entity name.
-- Complete business-specific privacy details before connecting a submission service.
-
-The bracketed placeholders are deliberately visible. The supplied guarantee and qualification language are included as drafted.
-
-## Report form
-
-The form validates the five requested fields and prepares a request locally. Until a business email is supplied, visitors can download a text draft; no request is sent or stored. To open requests in a visitor's email app, set `NEXT_PUBLIC_CONTACT_EMAIL` to the approved business email and rebuild. The visitor still needs to send the message from their email app. No CRM or delivery backend is connected.
+- A form that sends by itself. The privacy page has to be updated to match it.
+- The booking link (`bookingUrl` in `app/site.ts`).
+- The final logo (see README.md).
 
 ## Main files
 
-- `app/content.ts`: draft copy for cards, process, program, guarantee, and team.
+- `app/content.ts`: the home page words, services, questions and promise.
+- `app/site.ts`: business name, email and booking link.
 - `app/page.tsx`: home page sections.
-- `app/revival.css`: new responsive layout.
-- `components/sections/ContactForm.tsx`: report form.
+- `components/sections/LaunchRoadmap.tsx`: the 90-day roadmap.
+- `components/sections/ContactForm.tsx`: the audit form.
 - `components/ui/Navbar.tsx` and `Footer.tsx`: navigation and footer.
-
-The About, Services, Contact, and Privacy URLs are retained and updated. Existing Insights pages remain accessible at their original URLs.
+- `lib/logo.ts`: finds the logo in `public/branding`.

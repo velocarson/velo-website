@@ -1,0 +1,91 @@
+/* The home page uses the existing navy, cream and coral palette. */
+.home-hero .hero-split { align-items: start; padding-top: 36px; }
+.home-hero .hero-main { min-width: 0; }
+.revival-hero.home-hero .hero-heading-row { margin: 0 0 26px; padding: 0; }
+.revival-hero.home-hero .hero-heading-row h1 {
+  font-size: clamp(34px, 3.7vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  min-height: 0;
+  transform: none;
+}
+.home-hero #hero-title > .hero-type-word { color: var(--cream); opacity: 0; animation: type-letter 1ms linear var(--type-delay) forwards; }
+.home-hero #hero-title > .hero-headline-accent { color: var(--coral-soft); }
+.revival-hero.home-hero .hero-conversion { max-width: 680px; }
+.revival-hero.home-hero .hero-conversion > p { font-size: 16px; line-height: 1.7; margin: 0 0 24px; }
+.home-promise { border-left: 2px solid var(--coral); padding: 0 0 0 18px; margin: 0 0 26px; scroll-margin-top: 100px; }
+.revival-hero.home-hero .home-promise p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: var(--cream); }
+.home-promise small { display: block; color: var(--coral-soft); font-size: 11px; line-height: 1.7; }
+.home-hero .lead-console { align-self: center; }
+.revival-hero.home-hero .hero-conversion .button { max-width: 100%; text-align: left; white-space: normal; }
+.home-home .section-kicker { margin-bottom: 32px; }
+.home-timeline { list-style: none; margin: 48px 0 0; padding: 0; max-width: 1080px; }
+.home-timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 28px; padding: 25px 0; border-top: 1px solid var(--section-border); align-items: baseline; }
+.timeline-day { font: 550 27px/1.3 "Manrope", Arial, sans-serif; letter-spacing: -1px; color: var(--ember); }
+.home-timeline p { font-size: 17px; line-height: 1.8; color: var(--section-muted); }
+.home-services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.home-services .revival-card { grid-column: auto; min-height: 280px; }
+.home-services .revival-card h3 { max-width: none; font-size: 22px; }
+.home-duties { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; }
+.home-ownership { font-size: 22px; color: var(--coral-soft); line-height: 1.5; }
+.home-duties ul { list-style: none; margin: 0; padding: 0; }
+.home-duties li { display: flex; gap: 18px; padding: 23px 0; border-top: 1px solid var(--section-border); font-size: 18px; line-height: 1.7; }
+.home-duties svg { color: var(--coral-soft); flex-shrink: 0; margin-top: 5px; }
+.home-fit, .home-questions {
+  max-width: none;
+  padding-left: max(6%, calc((100vw - 1408px) / 2));
+  padding-right: max(6%, calc((100vw - 1408px) / 2));
+  background: var(--deep-navy);
+  color: var(--cream);
+  --section-muted: #F4EDE0BF;
+  --section-border: #F4EDE026;
+  --section-accent: var(--coral-soft);
+  --focus-color: var(--coral-soft);
+}
+.home-editorial { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; }
+.home-editorial p { font-size: 19px; line-height: 1.85; color: var(--section-muted); }
+.home-editorial p + p { margin-top: 24px; }
+.home-faq-list { max-width: 1000px; }
+.home-faq-list details { border-top: 1px solid var(--section-border); padding: 24px 0; }
+.home-faq-list details:last-child { border-bottom: 1px solid var(--section-border); }
+.home-faq-list summary { display: flex; gap: 24px; justify-content: space-between; align-items: center; cursor: pointer; font-size: 20px; line-height: 1.5; list-style: none; }
+.home-faq-list summary::-webkit-details-marker { display: none; }
+.home-faq-list summary svg { flex-shrink: 0; color: var(--coral-soft); transition: transform 180ms ease; }
+.home-faq-list details[open] summary svg { transform: rotate(45deg); }
+.home-faq-list details p { margin: 20px 0 0; max-width: 850px; font-size: 17px; line-height: 1.85; color: var(--section-muted); }
+.home-faq-list summary:focus-visible { outline: 2px solid var(--coral-soft); outline-offset: 8px; }
+@media (max-width: 1100px) {
+  .home-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .revival-hero.home-hero .hero-heading-row h1 { font-size: clamp(32px, 3.8vw, 44px); }
+}
+@media (max-width: 850px) {
+  .home-hero .hero-split { padding-top: 30px; gap: 48px; }
+  .home-hero .hero-main { min-height: 0; text-align: left; }
+  .revival-hero.home-hero .hero-heading-row h1 { font-size: clamp(34px, 6.5vw, 52px); }
+  .revival-hero.home-hero .hero-conversion > p { font-size: 16px; }
+  .home-hero .hero-conversion { margin: 0 auto; }
+  .home-duties, .home-editorial { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .home-editorial h2, .home-duties h2 { margin-bottom: 12px; }
+}
+@media (max-width: 540px) {
+  .revival-hero.home-hero .hero-heading-row h1 { font-size: clamp(30px, 8.3vw, 42px); }
+  .revival-hero.home-hero .hero-conversion > p { font-size: 15px; line-height: 1.8; }
+  .revival-hero.home-hero .hero-conversion .button { font-size: 12px; padding: 18px; gap: 12px; }
+  .home-timeline li { grid-template-columns: 78px minmax(0, 1fr); gap: 18px; padding: 22px 0; }
+  .timeline-day { font-size: 22px; }
+  .home-timeline p { font-size: 15px; }
+  .home-services { grid-template-columns: minmax(0, 1fr); }
+  .home-services .revival-card { min-height: 0; }
+  .home-services .revival-card h3 { font-size: 21px; }
+  .home-duties li { font-size: 16px; }
+  .home-editorial p { font-size: 17px; }
+  .home-faq-list summary { font-size: 17px; }
+  .home-faq-list details p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero #hero-title > .hero-type-word { animation: none; opacity: 1; }
+  .home-faq-list summary svg { transition: none; }
+}
+
+/* Preserve the old guarantee anchor without inheriting its former section padding. */
+.home-hero #the-math { padding: 0 0 0 18px; background: transparent; }

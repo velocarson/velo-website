@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { site } from "@/app/site";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Check, Download, Mail, Phone, TrendingUp, UserRound } from "lucide-react";
 
 const questions = [
@@ -23,7 +24,7 @@ export default function ContactForm() {
   const resultRef = useRef<HTMLHeadingElement>(null);
   const focusRequested = useRef(false);
   const id = useId();
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || site.email;
   const question = questions[step];
   const Icon = question.icon;
   const isLast = step === questions.length - 1;
@@ -53,17 +54,17 @@ export default function ContactForm() {
     }
     if (!isLast) { moveTo(step + 1); return; }
 
-    const body = `Invisalign Lead-Leak Audit request\n\nName: ${answers.name.trim()}\nPractice: ${answers.practice.trim()}\nEmail: ${answers.email.trim()}\nPhone: ${answers.phone.trim()}\nMonthly Invisalign inquiries: ${answers.inquiries}`;
+    const body = `Invisalign audit request\n\nName: ${answers.name.trim()}\nPractice: ${answers.practice.trim()}\nEmail: ${answers.email.trim()}\nPhone: ${answers.phone.trim()}\nMonthly Invisalign inquiries: ${answers.inquiries}`;
     focusRequested.current = true;
     setDraft(body);
-    if (email) window.location.href = `mailto:${email}?subject=${encodeURIComponent("Free Invisalign Lead-Leak Audit request")}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent("Free Invisalign audit request")}&body=${encodeURIComponent(body)}`;
   }
 
   function downloadDraft() {
     const url = URL.createObjectURL(new Blob([draft], { type: "text/plain" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "excelsis-invisalign-lead-leak-audit-request.txt";
+    link.download = "velo-acquisition-invisalign-audit-request.txt";
     document.body.append(link);
     link.click();
     link.remove();
@@ -79,10 +80,10 @@ export default function ContactForm() {
 
     {draft ? <div className="audit-success">
       <span className="audit-question-icon" aria-hidden="true"><Check size={28} /></span>
-      <h3 ref={resultRef} tabIndex={-1}>{email ? "Your request is ready to email." : "Your request draft is ready."}</h3>
-      <p>{email ? "Review and send it from your email app to complete your request." : "Nothing has been sent. Download your request to keep it until our contact details are available."}</p>
+      <h3 ref={resultRef} tabIndex={-1}>Your request is ready to email.</h3>
+      <p>Review and send it from your email app to complete your request.</p>
       <button type="button" className="button" onClick={downloadDraft}>Download my request <Download size={18} aria-hidden="true" /></button>
-      <details className="audit-review"><summary>Review your request</summary><textarea aria-label="Your Invisalign Lead-Leak Audit request draft" readOnly rows={8} value={draft} /></details>
+      <details className="audit-review"><summary>Review your request</summary><textarea aria-label="Your Invisalign audit request draft" readOnly rows={8} value={draft} /></details>
       <button type="button" className="audit-text-button" onClick={() => {
         focusRequested.current = true;
         setDraft("");
@@ -121,8 +122,8 @@ export default function ContactForm() {
         <button className="button audit-next" type="submit">{isLast ? "Get your free audit" : "Continue"}{isLast ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}</button>
       </div>
       <p className="audit-enter-hint">{isLast ? "Your details are ready to prepare." : "You can also press Enter to continue."}</p>
-      <p className="report-reassurance">You’ll get real numbers, not a sales pitch.</p>
-      <p className="form-note audit-delivery-note">{email ? "The final step opens your email app. Review and send your request there." : "[Business email coming] The final step prepares a downloadable request. Nothing is sent from this preview."}</p>
+      <p className="report-reassurance">You’ll get a short video of what I found.</p>
+      <p className="form-note audit-delivery-note">The final step opens your email app. Review and send your request there.</p>
     </>}
     <p className="form-note audit-privacy">Please don’t include patient or medical information. <Link href="/privacy">Privacy policy ↗</Link></p>
   </form>;

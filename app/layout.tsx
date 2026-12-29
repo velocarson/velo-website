@@ -3,21 +3,28 @@ import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import BackToTop from "@/components/ui/BackToTop";
+import BrandLogo from "@/components/ui/BrandLogo";
+import { getIcon } from "@/lib/logo";
+import { site } from "./site";
+import { content } from "./content";
 import "./globals.css";
 import "./revival.css";
 import "./palette.css";
 import "./hero-console.css";
-import "./founding.css";
+import "./home.css";
 import "./roadmap.css";
 import "./audit-form.css";
-export const metadata: Metadata = {
-  title: {
-    default: "Excelsis Acquisition — Start more Invisalign cases.",
-    template: "%s | Excelsis",
-  },
-  description:
-    "The 90-Day Invisalign Case-Start System. Revive unstarted plans, respond to inquiries, and turn more consults into started treatment. Get your free Invisalign Lead-Leak Audit.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { version } = await getIcon();
+  return {
+    title: {
+      default: `${site.name} | More people showing up for Invisalign consults`,
+      template: `%s | ${site.name}`,
+    },
+    description: content.hero.subheadline,
+    icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/tab-icon.png?v=${version}` },
+  };
+}
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -25,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Navbar />
+        <Navbar logo={<BrandLogo />} />
         <main id="main">{children}</main>
         <ScrollReveal />
         <Footer />

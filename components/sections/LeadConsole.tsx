@@ -49,21 +49,21 @@ export default function LeadConsole() {
   }, []);
 
   const show = (n: number) => step >= n ? " is-in" : "";
-  return <div ref={consoleRef} className="lead-console" role="img" aria-label="Illustrative demo: an after-hours Invisalign inquiry gets an AI reply, then a consultation is booked. This is not live patient activity.">
+  return <div ref={consoleRef} className="lead-console" role="img" aria-label="Example conversation: a new Invisalign inquiry gets an automatic text back, then a consult is booked. This is not live patient activity.">
     <div aria-hidden="true">
       <div className="lc-glow" />
       <div className="lc-head">
-        <span className="lc-title"><span className="live-dot" /> AI LEAD DESK</span>
-        <span className="lc-chip">ILLUSTRATIVE DEMO</span>
+        <span className="lc-title"><span className="live-dot" /> TEXT-BACK</span>
+        <span className="lc-chip">EXAMPLE</span>
       </div>
       <div className="lc-feed">
         <div className={"lc-event" + show(1)}>
           <span className="lc-tag">9:47 PM · NEW INQUIRY · META AD</span>
-          <div className="lc-bubble patient">Hi, how much is Invisalign? Do you do payment plans?</div>
+          <div className="lc-bubble patient">Hi, do you do Invisalign? I’d like to find out more.</div>
         </div>
         <div className={"lc-event right" + show(2)}>
-          <span className="lc-tag"><Sparkles size={12} /> AI REPLY · 0:42</span>
-          <div className="lc-bubble ai">Hi Sarah! Yes, we offer monthly plans. Want to grab a free consult this week?</div>
+          <span className="lc-tag"><Sparkles size={12} /> AUTO REPLY · 0:42</span>
+          <div className="lc-bubble ai">Hi Sarah! Yes, we do. Want to come in for a consult this week?</div>
         </div>
         <div className={"lc-event" + show(3)}><div className="lc-bubble patient">Thursday after work?</div></div>
         <div className={"lc-event right" + show(4)}><div className="lc-bubble ai">Done. You’re set for Thursday at 4:30 PM. Reminder coming the day before.</div></div>
@@ -78,7 +78,7 @@ export default function LeadConsole() {
         <div><small>Front desk</small><strong>Closed</strong></div>
         <div><small>Status</small><strong className="ok"><MessageCircle size={13} /> {step >= 5 ? "Booked" : "Pending"}</strong></div>
       </div>
-      <p className="lc-demo-note">Illustrative example, not live patient activity.</p>
+      <p className="lc-demo-note">Example conversation, not a real patient.</p>
     </div>
   </div>;
 }

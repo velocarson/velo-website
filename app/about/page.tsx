@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { content } from "../content";
 
 export const metadata = { title: "The team" };
 
@@ -9,29 +8,22 @@ export default function Page() {
       <div className="eyebrow">THE TEAM</div>
 
       <h1>
-        Built by salespeople,
+        One person,
         <br />
-        not ad buyers.
+        start to finish.
       </h1>
 
       <p className="section-copy">
-        Most agencies can get you leads. We know how to turn a lead
-        into a conversation, and a conversation into a booked consult.
+        Velo Acquisition runs Meta ads and follow-up for practices that
+        offer Invisalign.
       </p>
 
-      <h2>Josh</h2>
-      <p>{content.josh}</p>
-
       <h2>Carson</h2>
-      <p>Co-founder / Revival and Sales</p>
-      <p>[Bio coming]</p>
-
-      <h2>Gana</h2>
-      <p>Co-founder | UI/UX Designer and Developer</p>
-      <p>[Bio coming]</p>
+      <p>Founder</p>
+      <p>I run it myself.</p>
 
       <Link className="button" href="/#contact">
-        Get your free Invisalign Lead-Leak Audit ↗
+        Get your free Invisalign audit ↗
       </Link>
     </section>
   );

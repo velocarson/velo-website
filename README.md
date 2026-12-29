@@ -1,31 +1,45 @@
-# Excelsis — Dental AI marketing agency
+# Velo Acquisition website
 
-A responsive, completely static Next.js website using the reference project's App Router, shared UI, and reusable sections. No backend or database is required.
+A static Next.js website for Velo Acquisition. There is no server or database to run.
 
-## Develop
-
-Use the existing checkout; no extra worktree is needed.
+## Run it on your computer
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Build for GitHub Pages
+Then open http://localhost:3000.
+
+## Change the logo
+
+The logo lives in one place: `public/branding`. The header, footer and browser tab icon all use it.
+
+1. Name the new file `logo.svg` or `logo.png` (`.webp` and `.jpg` also work).
+2. Put it in `public/branding`. Replace the old `logo` file if there is one, and keep only one.
+3. Refresh the preview, or rebuild the site.
+
+The header and footer are dark navy, so use a light-colored logo with a transparent background. A wide logo gets very small in the browser tab. If you have a square version, add it as `icon.svg` or `icon.png` and only the tab will use it.
+
+With no `logo` file, the site uses the text logo (`text-logo.png` and `text-icon.png`). Leave those two files there.
+
+## Add the booking link
+
+Paste the full link into `bookingUrl` in `app/site.ts`. A "Book a call" button then appears next to the audit form. While it is empty, the button is hidden.
+
+## Change the words
+
+Most of the words are in `app/content.ts`. The business name and email are in `app/site.ts`.
+
+## Contact form
+
+The form opens the visitor's email app with a message to carson@veloacquisition.com. The visitor has to send it. The site does not save or send anything itself. The optional GitHub Actions variable `NEXT_PUBLIC_CONTACT_EMAIL` overrides the address.
+
+## Build and publish
 
 ```sh
 npm run lint
-NEXT_PUBLIC_BASE_PATH=/Excelsis npm run build
+NEXT_PUBLIC_BASE_PATH=/velo-website npm run build
 ```
 
-The generated `out/` directory contains the entire website. All pages and articles are exported, with repository-prefixed links and assets.
-
-## Publish
-
-In GitHub repository Settings → Pages, select **GitHub Actions** as the source. The included workflow builds and deploys on pushes to `main`. The expected address is https://wang023.github.io/Excelsis/ after a successful deployment.
-
-## Contact without a backend
-
-The form opens the visitor’s email app with a prepared message to `ganasehaki@gmail.com`; visitors must send it themselves. No messages are saved or sent by this site. Set the optional public GitHub Actions repository variable `NEXT_PUBLIC_CONTACT_EMAIL` to override the address. This is public contact information, not a secret.
-
-For another hosting path, adjust `NEXT_PUBLIC_BASE_PATH` (empty for a root-domain site). No live server process is needed to host the export. Typography uses Google Fonts with system fallbacks.
+The finished site is in `out/`. Pushing to `main` starts the workflow that publishes it to GitHub Pages, once **GitHub Actions** is chosen under Settings → Pages. The address would be https://velocarson.github.io/velo-website/. On its own domain, `NEXT_PUBLIC_BASE_PATH` must be empty.

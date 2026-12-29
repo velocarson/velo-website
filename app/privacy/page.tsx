@@ -1,2 +1,20 @@
+import { site } from "../site";
+
 export const metadata = { title: "Privacy policy" };
-export default function Page() { return <section className="revival-section legacy-editorial"><div className="eyebrow">YOUR INFORMATION</div><h1>Privacy, with clarity.</h1><p>How this website handles your information. Updated November 2, 2026.</p><h2>Your Invisalign Lead-Leak Audit request</h2><p>The form asks for your name, practice name, email, phone number, and approximate monthly Invisalign inquiries. It prepares a request in your browser. The website does not send these details to a server or save submissions. Without a configured business email, you can download a text draft. If a business email is configured, the form opens your email app and you decide whether to send it.</p><h2>Email enquiries</h2><p>If you send an email, your email provider processes the message under its own terms. Excelsis uses the details you send to respond to your request. Please do not include patient records or medical information.</p><h2>Cookies and technical requests</h2><p>This website does not add analytics or advertising cookies. The hosting provider may process technical information needed to deliver the website. Google Fonts receives requests for typography, which may include your IP address and browser information.</p><h2>Contact and business details</h2><p>[Legal entity name] · [Business email]</p><p>These business details, retention periods, and the process for privacy requests will be completed before enquiries are accepted through a connected service.</p></section> }
+
+export default function Page() {
+  return <section className="revival-section legacy-editorial">
+    <div className="eyebrow">YOUR INFORMATION</div>
+    <h1>Privacy, in plain words.</h1>
+    <p>How this website handles your information. Updated December 28, 2026.</p>
+    <h2>Your free audit request</h2>
+    <p>The form asks for your name, practice name, email, phone number, and roughly how many Invisalign inquiries you get a month. It puts your answers into an email in your own email app, and you decide whether to send it. The website does not save your answers or send them anywhere itself.</p>
+    <h2>When you email us</h2>
+    <p>If you send the email, your email provider handles it under its own terms. We use the details to reply to you and do your audit. Please do not include patient records or medical information.</p>
+    <h2>Cookies and technical requests</h2>
+    <p>This website does not add analytics or advertising cookies. The company that hosts the website may handle technical information needed to show it to you. The fonts come from Google Fonts, which may receive your IP address and browser information.</p>
+    <h2>Contact</h2>
+    <p>{site.name} · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p>Email us if you want to know what we have about you, or want us to delete it.</p>
+  </section>;
+}

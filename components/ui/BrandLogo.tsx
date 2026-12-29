@@ -1,6 +1,10 @@
 import Image from "next/image";
-import logo from "@/public/branding/excelsis-logo.png";
+import { site } from "@/app/site";
+import { getLogo } from "@/lib/logo";
 
-export default function BrandLogo() {
-  return <Image src={logo} alt="Excelsis" className="brand-logo" sizes="(max-width: 540px) 174px, 216px" priority />;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export default async function BrandLogo() {
+  const { file, width, height, version } = await getLogo();
+  return <Image src={`${basePath}/branding/${file}?v=${version}`} alt={site.name} className="brand-logo" width={width} height={height} unoptimized priority />;
 }
