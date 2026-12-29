@@ -5,7 +5,8 @@ import sharp from "sharp";
 
 /*
  * The logo lives in public/branding. See "Change the logo" in README.md.
- * logo.(svg|png|webp|jpg) replaces the text logo in the header, footer and tab icon.
+ * velo-header.png, velo-footer.png and velo-icon.png are the current logo, fitted to each spot.
+ * logo.(svg|png|webp|jpg) replaces all three.
  * icon.(svg|png|webp|jpg) is optional: a square version used only for the tab icon.
  */
 const folder = path.join(process.cwd(), "public", "branding");
@@ -23,5 +24,5 @@ async function describe(file: string) {
   return { file, data, width, height, version: createHash("sha256").update(data).digest("hex").slice(0, 8) };
 }
 
-export const getLogo = () => describe(findImage("logo") ?? "text-logo.png");
-export const getIcon = () => describe(findImage("icon") ?? findImage("logo") ?? "text-icon.png");
+export const getLogo = (place: "header" | "footer") => describe(findImage("logo") ?? `velo-${place}.png`);
+export const getIcon = () => describe(findImage("icon") ?? findImage("logo") ?? "velo-icon.png");

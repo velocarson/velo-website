@@ -3,11 +3,12 @@ import { getIcon } from "@/lib/logo";
 
 export const dynamic = "force-static";
 
-/** The browser tab icon: the current logo centered on a navy square. */
+/** The browser tab icon. A square image fills it; any other shape is centered on a navy square. */
 export async function GET() {
-  const { data } = await getIcon();
+  const { data, width, height } = await getIcon();
+  const size = width === height ? 192 : 172;
   const logo = await sharp(data, { density: 300 })
-    .resize(172, 172, { fit: "contain", background: "#14213D00" })
+    .resize(size, size, { fit: "contain", background: "#14213D00" })
     .png()
     .toBuffer();
   const icon = await sharp({ create: { width: 192, height: 192, channels: 4, background: "#14213D" } })

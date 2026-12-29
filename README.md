@@ -19,9 +19,9 @@ The logo lives in one place: `public/branding`. The header, footer and browser t
 2. Put it in `public/branding`. Replace the old `logo` file if there is one, and keep only one.
 3. Refresh the preview, or rebuild the site.
 
-The header and footer are dark navy, so use a light-colored logo with a transparent background. A wide logo gets very small in the browser tab. If you have a square version, add it as `icon.svg` or `icon.png` and only the tab will use it.
+Your `logo` file then replaces the current logo in all three places. The header and footer are dark navy, so use a light-colored logo with a transparent background. A wide or detailed logo gets very small in the browser tab. If you have a square version, add it as `icon.svg` or `icon.png` and only the tab will use it.
 
-With no `logo` file, the site uses the text logo (`text-logo.png` and `text-icon.png`). Leave those two files there.
+With no `logo` file, the site uses the current logo: `velo-header.png` (shield beside the words), `velo-footer.png` (shield above the words) and `velo-icon.png` (shield only). Leave those three files there. They were made from `design/velo-logo-original.jpg`. In the header and footer the navy parts are cream, so they show up on the navy background.
 
 ## Add the booking link
 

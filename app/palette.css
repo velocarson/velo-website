@@ -277,7 +277,7 @@ textarea:focus-visible, select:focus-visible { outline-color: var(--focus-color)
 /* The logo from public/branding. The height limit keeps a square or tall logo inside the header. */
 .brand-logo { display: block; width: 216px; height: auto; max-width: 100%; max-height: calc(var(--site-header-height) - 8px); object-fit: contain; object-position: left center; }
 .revival-header .logo, .revival-footer .logo { display: inline-flex; flex-shrink: 0; }
-.revival-footer .brand-logo { width: 240px; max-height: 80px; }
+.revival-footer .brand-logo { width: 240px; max-height: 170px; }
 @media (max-width: 1100px) {
   .revival-header .brand-logo { width: 190px; }
 }

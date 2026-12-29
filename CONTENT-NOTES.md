@@ -13,7 +13,6 @@
 ## Still to come
 
 - The booking link (`bookingUrl` in `app/site.ts`).
-- The final logo (see README.md).
 
 ## Main files
 

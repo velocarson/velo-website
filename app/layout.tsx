@@ -16,13 +16,14 @@ import "./roadmap.css";
 import "./audit-form.css";
 export async function generateMetadata(): Promise<Metadata> {
   const { version } = await getIcon();
+  const iconUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/tab-icon.png?v=${version}`;
   return {
     title: {
       default: `${site.name} | More people showing up for Invisalign consults`,
       template: `%s | ${site.name}`,
     },
     description: content.hero.subheadline,
-    icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/tab-icon.png?v=${version}` },
+    icons: { icon: iconUrl, apple: iconUrl },
   };
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -32,7 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Navbar logo={<BrandLogo />} />
+        <Navbar logo={<BrandLogo place="header" />} />
         <main id="main">{children}</main>
         <ScrollReveal />
         <Footer />
