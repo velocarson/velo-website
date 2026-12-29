@@ -12,7 +12,7 @@ export default function Page() {
     <h2>What Formspree collects</h2>
     <p>Formspree may also collect technical details, such as your IP address, browser type, and the page you came from, and it handles information in the United States. You can read <a className="text-underline" href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Formspree’s privacy policy</a>.</p>
     <h2>How we use your answers</h2>
-    <p>We use your answers to do your audit and reply to you. Formspree keeps them for a limited time, and they stay in our email until we delete them. Please do not include patient records or medical information.</p>
+    <p>We use your answers to do your audit and reply to you. They stay in our Formspree account and our email until we delete them. Please do not include patient records or medical information.</p>
     <h2>When you email us</h2>
     <p>If you email us directly, your email provider handles the message under its own terms. We use what you send to reply to you. Please do not include patient records or medical information.</p>
     <h2>Cookies and technical requests</h2>
