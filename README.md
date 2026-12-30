@@ -46,7 +46,7 @@ Pressing the last button sends a real request, also from the preview on your com
 
 ```sh
 npm run lint
-NEXT_PUBLIC_BASE_PATH=/velo-website npm run build
+npm run build
 ```
 
-The finished site is in `out/`. Pushing to `main` starts the workflow that publishes it to GitHub Pages, once **GitHub Actions** is chosen under Settings → Pages. The address would be https://velocarson.github.io/velo-website/. On its own domain, `NEXT_PUBLIC_BASE_PATH` must be empty.
+The finished site is in `out/`. Pushing to `main` starts the workflow that publishes it to GitHub Pages, once **GitHub Actions** is chosen under Settings → Pages. The address is https://veloacquisition.com, set under Settings → Pages → Custom domain. The workflow reads the address from that setting and fills in `NEXT_PUBLIC_BASE_PATH` itself (empty on the domain, `/velo-website` on velocarson.github.io), so rerun the workflow after changing it.
